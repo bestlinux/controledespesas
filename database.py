@@ -224,6 +224,13 @@ def excluir_despesa_cartao(despesa_id: int) -> None:
         ])
 
 
+def zerar_historico_despesas_cartao(zerar_fatura: bool = False) -> None:
+    statements = [("DELETE FROM cartao_despesas", ())]
+    if zerar_fatura:
+        statements.append(("UPDATE cartao_config SET valor_fatura = 0.0 WHERE id = 1", ()))
+    _execute_pipeline(statements)
+
+
 # --- Funções Despesas Semanais ---
 
 def get_semanal_config() -> Dict[str, Any]:

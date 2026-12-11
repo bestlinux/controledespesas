@@ -7,6 +7,7 @@ from database import (
     registrar_despesa_cartao,
     listar_despesas_cartao,
     excluir_despesa_cartao,
+    zerar_historico_despesas_cartao,
     get_semanal_config,
     update_semanal_config,
     registrar_despesa_semanal,
@@ -191,6 +192,21 @@ with st.container(border=True):
                     excluir_despesa_cartao(item["id"])
                     novo_cfg = get_cartao_config()
                     st.session_state["valor_fatura_input"] = float(novo_cfg["valor_fatura"])
+                    st.rerun()
+
+            st.divider()
+            with st.popover("🗑️ Zerar Histórico de Despesas do Cartão"):
+                st.warning("Tem certeza que deseja apagar todos os registros do histórico de despesas do cartão?")
+                zerar_fatura_opt = st.checkbox(
+                    "Também zerar o Valor atual da Fatura (R$ 0,00)",
+                    value=False,
+                    key="chk_zerar_fatura_cartao",
+                )
+                if st.button("Confirmar e Zerar Histórico", type="primary", use_container_width=True):
+                    zerar_historico_despesas_cartao(zerar_fatura=zerar_fatura_opt)
+                    if zerar_fatura_opt:
+                        st.session_state["valor_fatura_input"] = 0.0
+                    st.toast("Histórico de despesas do cartão zerado!", icon="🗑️")
                     st.rerun()
 
 st.divider()
